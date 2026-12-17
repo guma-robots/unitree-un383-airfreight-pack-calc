@@ -1,0 +1,66 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Need UN38.3 export compliance paperwork, inspected Unitree hardware, or forwarder coordination?**
+> - **Pre-Owned 48-Point Inspected Fleet (`JiFuBao`)**: [48-Point Video Inspection & Export Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_un383_calc) · Hotline `400-110-1606` · WhatsApp `+86 199 0379 9558` · `hello@info.robotandpet.com`
+> - **New Unitree Export & Software Demos (`GUMA Robots`)**: [Export & Contact Desk](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_un383_calc) · [Robots Studio Demo](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree_un383_calc) · `400-160-6010` · `hi@lllrobots.com`
+<!-- JIFUBAO_TOP_DESK:END -->
+
+# unitree-un383-airfreight-pack-calc
+
+Zero-dependency Python 3.10+ CLI that checks Unitree `Go2`, `R1`, `G1`, `B2`, and `H2` lithium battery `Wh/kg`, UN38.3 `<= 30% SOC` airfreight gates, IATA `PI965 / PI966 / PI967` cargo limits, crate volumetric chargeable weight, and forwarder packing-list tables.
+
+[中文文档](README_zh.md) · [Bilingual Airfreight Matrix (GitHub Pages)](https://guma-robots.github.io/unitree-un383-airfreight-pack-calc/) · [Release v1.0.0](https://github.com/guma-robots/unitree-un383-airfreight-pack-calc/releases/tag/v1.0.0)
+
+## Why Freight Forwarders Hold Robot Crates
+
+Airlines reject or delay Unitree shipments when any of these four numbers is wrong on the Shipper's Declaration:
+
+1. **SOC above `30%`**: `UN3480 PI965` and `UN3481 PI966` packs shipped by air require state-of-charge at or below `30%`.
+2. **Net battery weight over `5 kg` on passenger flights**: A `B2` (`12.8 kg` battery) or `H2` (`8.5 kg` battery) exceeds the `5 kg` passenger per-package ceiling and must move on Cargo Aircraft Only (`CAO`), while any single box above `35 kg` net battery mass must be split.
+3. **Pack energy above `100 Wh`**: All standard Unitree robot packs (`144 Wh` to `2,268 Wh`) fall into Class 9 `Section I` (`UN38.3 Test Summary` + `MSDS` + `DGD`), never exempt `Section II`.
+4. **Volumetric vs gross weight surprise**: Wide wooden/flight crates (`L x W x H cm / 6000` air cargo or `/ 5000` express courier) frequently bill above scale weight.
+
+## Quick Start
+
+```bash
+# 1. Default G1 EDU airfreight check at 28% SOC
+PYTHONPATH=src python3 -m unitree_un383_calc.cli calc --profile g1-edu --soc 28
+
+# 2. Catch >30% SOC rejection in JSON format
+PYTHONPATH=src python3 -m unitree_un383_calc.cli calc --profile go2-edu --mode with_equipment --soc 45 --format json
+
+# 3. Calculate B2 Industrial Cargo Aircraft Only limits
+PYTHONPATH=src python3 -m unitree_un383_calc.cli calc --profile b2-industrial --soc 25 --strict
+
+# 4. Generate a forwarder-ready Markdown packing list
+PYTHONPATH=src python3 -m unitree_un383_calc.cli packlist --profile r1-a7 --crate-cm 110x60x50
+```
+
+## Reference Robot Pack Table
+
+Nominal specs are planning baselines; confirm the exact `Wh` and weight printed on your pack label and manufacturer UN38.3 summary before booking.
+
+| Profile | Dry Mass | Nominal Pack | Net Batt Mass | Crate (`cm`) | Default Mode (`with_equipment`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `go2-edu` | `13.5 kg` | `432.0 Wh` | `2.3 kg` | `78 x 48 x 44` | `UN3481 PI966 Sec I` (`Passenger/CAO`) |
+| `r1-a7` | `23.0 kg` | `144.4 Wh` | `1.4 kg` | `108 x 56 x 46` | `UN3481 PI966 Sec I` (`Passenger/CAO`) |
+| `g1-edu` | `33.0 kg` | `421.2 Wh` | `2.9 kg` | `132 x 62 x 52` | `UN3481 PI966 Sec I` (`Passenger/CAO`) |
+| `b2-industrial` | `47.2 kg` | `2268.0 Wh` | `12.8 kg` | `118 x 66 x 62` | `UN3481 PI966 Sec I` (`CAO` only, `>5 kg`) |
+| `h2-humanoid` | `62.0 kg` | `1100.0 Wh` | `8.5 kg` | `165 x 72 x 60` | `UN3481 PI966 Sec I` (`CAO` only, `>5 kg`) |
+
+## Running Unit Tests
+
+```bash
+PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+```
+
+All 12 unit tests use Python's standard library only (`0` third-party packages). No proprietary `Robots Studio`, `Motion Studio`, or `DAQ Center` internal source code is included.
+
+## Related Open-Source Tools
+
+- Export checklist CLI: [guma-robots/unitree-export-compliance-checklist](https://github.com/guma-robots/unitree-export-compliance-checklist)
+- ROS 2 DDS preflight CLI: [guma-robots/unitree-ros2-dds-network-preflight](https://github.com/guma-robots/unitree-ros2-dds-network-preflight)
+- Curated Unitree index: [guma-robots/awesome-unitree-robotics](https://github.com/guma-robots/awesome-unitree-robotics)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-un383-calc"
+version = "1.0.0"
+description = "Zero-dependency Python CLI for Unitree Go2/R1/G1/B2/H2 lithium battery Wh/kg, UN38.3 30% SOC airfreight gates, IATA PI965/PI966/PI967 checks, and crate volumetric weight."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}
+]
+keywords = ["unitree", "un383", "iata", "pi966", "pi967", "airfreight", "logistics", "robotics"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Manufacturing",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-un383-airfreight-pack-calc"
+Documentation = "https://guma-robots.github.io/unitree-un383-airfreight-pack-calc/"
+Issues = "https://github.com/guma-robots/unitree-un383-airfreight-pack-calc/issues"
+
+[project.scripts]
+unitree-un383-calc = "unitree_un383_calc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
